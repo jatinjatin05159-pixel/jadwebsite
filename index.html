@@ -134,6 +134,10 @@
     .honours figure{flex:0 0 84%;scroll-snap-align:start}
     .honours figcaption{font-size:9.5px;letter-spacing:.2em}
     .masonry.clip{-webkit-mask-image:none;mask-image:none;max-height:56vh}
+    /* no hover on a touch screen: drop the filters and transitions that force repaints */
+    .tile img,.wall img{filter:none;transition:none}
+    .honours{scroll-snap-type:x proximity}
+    .sound{top:auto;bottom:16px;right:12px;padding:9px 12px;font-size:9px;letter-spacing:.18em}
     /* live blur is expensive while scrolling on a phone */
     .nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,7,6,.97)}
     #totop{backdrop-filter:none;background:rgba(11,7,6,.9)}
@@ -528,7 +532,15 @@
   <section id="hero" aria-label="Jatin Academy of Dance">
     <div class="stage">
       <div class="bg" id="bg"></div>
-      <video id="bgvid" src="video/hero-720.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+      <video id="bgvid" poster="img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+      <script>
+        /* phones get the still frame only: a 5 MB film decoding behind the opening is what made scrolling stutter */
+        (function () {
+          var v = document.getElementById("bgvid");
+          if (innerWidth >= 760) { v.src = "video/hero-720.mp4"; }
+          else { v.poster = "img/sm/hero-poster.jpg"; v.removeAttribute("preload"); }
+        })();
+      </script>
       <div class="veil" id="veil"></div>
       <canvas id="stage-canvas" aria-hidden="true"></canvas>
 
@@ -589,7 +601,7 @@
         </div>
       </div>
       <figure class="shot">
-        <img src="img/kuchipudi-stage.jpg" alt="Kuchipudi performance on stage" width="1200" height="1804" loading="lazy">
+        <img src="img/kuchipudi-stage.jpg" srcset="img/sm/kuchipudi-stage.jpg 690w, img/kuchipudi-stage.jpg 1060w" sizes="(max-width:760px) 171px, 524px" alt="Kuchipudi performance on stage" width="1200" height="1804" loading="lazy">
         <figcaption>Kuchipudi on stage</figcaption>
       </figure>
     </div>
@@ -617,7 +629,7 @@
         <p>What has not changed is how a class runs. Students learn the adavus and the technique, but equally the expression, the meaning and the cultural weight of what they perform. Each student is taught at their own pace, with attention to their growth, their confidence and their presence on stage &mdash; so that they become dancers, rather than people who have learned a choreography.</p>
       </div>
       <figure class="figure">
-        <img src="img/annual-day.jpg" alt="Students of Jatin Academy of Dance on stage at the annual day" width="1700" height="1134" loading="lazy">
+        <img src="img/annual-day.jpg" srcset="img/sm/annual-day.jpg 690w, img/annual-day.jpg 1100w" sizes="(max-width:760px) 171px, 549px" alt="Students of Jatin Academy of Dance on stage at the annual day" width="1700" height="1134" loading="lazy">
         <figcaption>Annual day &middot; Bengaluru</figcaption>
       </figure>
     </div>
@@ -626,7 +638,7 @@
   <section class="sec deep" id="guru" aria-label="The guru">
     <div class="sec-in two top">
       <figure class="figure">
-        <img src="img/guru-veena.jpg" alt="Vidushi Smt. Archana Punyesh" width="1300" height="1949" loading="lazy">
+        <img src="img/guru-veena.jpg" srcset="img/sm/guru-veena.jpg 690w, img/guru-veena.jpg 1220w" sizes="(max-width:760px) 171px, 607px" alt="Vidushi Smt. Archana Punyesh" width="1300" height="1949" loading="lazy">
         <figcaption>Vidushi Smt. Archana Punyesh</figcaption>
       </figure>
       <div class="body">
@@ -673,19 +685,19 @@
       <p class="lede">Every class at the academy is taken by a trained performer, not an assistant.</p>
       <div class="cards">
         <article class="card teach">
-          <img src="img/guru-formal.jpg" alt="Vidushi Smt. Archana Punyesh" width="850" height="1274" loading="lazy">
+          <img src="img/guru-formal.jpg" srcset="img/sm/guru-formal.jpg 280w, img/guru-formal.jpg 700w" sizes="(max-width:760px) 70px, 343px" alt="Vidushi Smt. Archana Punyesh" width="850" height="1274" loading="lazy">
           <span class="role">Bharatanatyam &amp; Kuchipudi</span>
           <h3>Vidushi Smt. Archana Punyesh</h3>
           <p>Founder and principal guru. Teaches at Rajajinagar, RT Nagar and Vijayanagar (MC Layout). Forty years performing, thirty years teaching.</p>
         </article>
         <article class="card teach">
-          <img src="img/naina.jpg" alt="Dr. Naina Raj" width="900" height="1280" loading="lazy">
+          <img src="img/naina.jpg" srcset="img/sm/naina.jpg 280w, img/naina.jpg 700w" sizes="(max-width:760px) 70px, 343px" alt="Dr. Naina Raj" width="900" height="1280" loading="lazy">
           <span class="role">Bharatanatyam</span>
           <h3>Dr. Naina Raj</h3>
           <p>Teaches at Bhartiya City. Trained at the academy under Guru Archana Punyesh and completed her own Rangapravesham in 2018.</p>
         </article>
         <article class="card teach">
-          <img src="img/lakshya.jpg" alt="Lakshya Suravi" width="700" height="805" loading="lazy">
+          <img src="img/lakshya.jpg" srcset="img/sm/lakshya.jpg 280w, img/lakshya.jpg 700w" sizes="(max-width:760px) 70px, 343px" alt="Lakshya Suravi" width="700" height="805" loading="lazy">
           <span class="role">Bharatanatyam</span>
           <h3>Lakshya Suravi</h3>
           <p>Teaches the new class at RPC Layout, Vijayanagar. A disciple of Guru Archana Punyesh; completed her own Rangapravesham in 2025.</p>
@@ -701,15 +713,15 @@
       <p class="lede">Classes are grouped by level rather than by age, so a beginner of nine and a beginner of thirty learn the same foundation, properly.</p>
       <div class="grid3">
         <figure>
-          <img src="img/class-subjunior.jpg" alt="Young students in class" width="1200" height="800" loading="lazy">
+          <img src="img/class-subjunior.jpg" srcset="img/sm/class-subjunior.jpg 690w, img/class-subjunior.jpg 800w" sizes="(max-width:760px) 171px, 396px" alt="Young students in class" width="1200" height="800" loading="lazy">
           <figcaption><b>Sub-junior</b>The first years: basic adavus, posture, araimandi, rhythm</figcaption>
         </figure>
         <figure>
-          <img src="img/class-junior.jpg" alt="Junior batch in class" width="1200" height="800" loading="lazy">
+          <img src="img/class-junior.jpg" srcset="img/sm/class-junior.jpg 690w, img/class-junior.jpg 800w" sizes="(max-width:760px) 171px, 396px" alt="Junior batch in class" width="1200" height="800" loading="lazy">
           <figcaption><b>Junior</b>Longer items, hand gestures and the beginnings of abhinaya</figcaption>
         </figure>
         <figure>
-          <img src="img/class-senior.jpg" alt="Senior students in class" width="1200" height="800" loading="lazy">
+          <img src="img/class-senior.jpg" srcset="img/sm/class-senior.jpg 690w, img/class-senior.jpg 800w" sizes="(max-width:760px) 171px, 396px" alt="Senior students in class" width="1200" height="800" loading="lazy">
           <figcaption><b>Senior</b>Varnams, full items and preparation for the stage</figcaption>
         </figure>
       </div>
@@ -728,7 +740,7 @@
           </details>
         </div>
         <figure class="figure">
-          <img src="img/bharata-stage.jpg" alt="A student performing Bharatanatyam on stage" width="1200" height="800" loading="lazy">
+          <img src="img/bharata-stage.jpg" srcset="img/sm/bharata-stage.jpg 690w, img/bharata-stage.jpg 1100w" sizes="(max-width:760px) 171px, 549px" alt="A student performing Bharatanatyam on stage" width="1200" height="800" loading="lazy">
           <figcaption>From the classroom to the stage</figcaption>
         </figure>
       </div>
@@ -762,7 +774,7 @@
       </div>
       <div>
         <figure class="figure">
-          <img src="img/rangapravesham-1.jpg" alt="A student during her Rangapravesham" width="1200" height="1800" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;object-position:50% 28%">
+          <img src="img/rangapravesham-1.jpg" srcset="img/sm/rangapravesham-1.jpg 690w, img/rangapravesham-1.jpg 1100w" sizes="(max-width:760px) 171px, 549px" alt="A student during her Rangapravesham" width="1200" height="1800" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;object-position:50% 28%">
           <figcaption>Rangapravesham &middot; Nrithya Karthik, 2019</figcaption>
         </figure>
       </div>
@@ -775,31 +787,31 @@
       <p class="eyebrow">Sixteen completed so far, including</p>
       <div class="wall">
         <figure>
-          <img src="img/r/naina-2018.jpg" alt="Dr. Naina Raj at her Rangapravesham" loading="lazy">
+          <img src="img/r/naina-2018.jpg" srcset="img/sm/r/naina-2018.jpg 330w, img/r/naina-2018.jpg 600w" sizes="(max-width:760px) 82px, 292px" alt="Dr. Naina Raj at her Rangapravesham" loading="lazy">
           <b>Dr. Naina Raj</b><time>2018</time>
         </figure>
         <figure>
-          <img src="img/r/nrithya-2019.jpg" alt="Nrithya Karthik at her Rangapravesham" loading="lazy">
+          <img src="img/r/nrithya-2019.jpg" srcset="img/sm/r/nrithya-2019.jpg 330w, img/r/nrithya-2019.jpg 600w" sizes="(max-width:760px) 82px, 292px" alt="Nrithya Karthik at her Rangapravesham" loading="lazy">
           <b>Nrithya Karthik</b><time>2019</time>
         </figure>
         <figure>
-          <img src="img/r/prajna-2023.jpg" alt="Prajna P Sharma at her Rangapravesham" loading="lazy">
+          <img src="img/r/prajna-2023.jpg" srcset="img/sm/r/prajna-2023.jpg 330w, img/r/prajna-2023.jpg 600w" sizes="(max-width:760px) 82px, 292px" alt="Prajna P Sharma at her Rangapravesham" loading="lazy">
           <b>Prajna P Sharma</b><time>2023</time>
         </figure>
         <figure>
-          <img src="img/r/prerana-surabhi-2024.jpg" alt="Prerana A S and Surabhi at her Rangapravesham" loading="lazy">
+          <img src="img/r/prerana-surabhi-2024.jpg" srcset="img/sm/r/prerana-surabhi-2024.jpg 330w, img/r/prerana-surabhi-2024.jpg 600w" sizes="(max-width:760px) 82px, 292px" alt="Prerana A S and Surabhi at her Rangapravesham" loading="lazy">
           <b>Prerana A S &amp; Surabhi</b><time>2024</time>
         </figure>
         <figure>
-          <img src="img/r/samanvitha-2024.jpg" alt="Samanvitha R Nandan at her Rangapravesham" loading="lazy" style="object-position:50% 30%">
+          <img src="img/r/samanvitha-2024.jpg" srcset="img/sm/r/samanvitha-2024.jpg 330w, img/r/samanvitha-2024.jpg 600w" sizes="(max-width:760px) 82px, 292px" alt="Samanvitha R Nandan at her Rangapravesham" loading="lazy" style="object-position:50% 30%">
           <b>Samanvitha R Nandan</b><time>2024</time>
         </figure>
         <figure>
-          <img src="img/r/lakshya-2025.jpg" alt="Lakshya Suravi at her Rangapravesham" loading="lazy">
+          <img src="img/r/lakshya-2025.jpg" srcset="img/sm/r/lakshya-2025.jpg 330w, img/r/lakshya-2025.jpg 600w" sizes="(max-width:760px) 82px, 292px" alt="Lakshya Suravi at her Rangapravesham" loading="lazy">
           <b>Lakshya Suravi</b><time>2025</time>
         </figure>
         <figure>
-          <img src="img/r/shravani-2026.jpg" alt="Shravani C at her Rangapravesham" loading="lazy">
+          <img src="img/r/shravani-2026.jpg" srcset="img/sm/r/shravani-2026.jpg 330w, img/r/shravani-2026.jpg 600w" sizes="(max-width:760px) 82px, 292px" alt="Shravani C at her Rangapravesham" loading="lazy">
           <b>Shravani C</b><time>2026</time>
         </figure>
       </div>
@@ -813,15 +825,15 @@
       <p class="lede">Through the year the academy recognises students for their progress, discipline and examination results &mdash; on stage, in front of their families.</p>
       <div class="honours">
         <figure>
-          <img src="img/ach/best-dec2025.jpg" alt="Students of the month, December 2025" width="1100" height="733" loading="lazy">
+          <img src="img/ach/best-dec2025.jpg" srcset="img/sm/ach/best-dec2025.jpg 580w, img/ach/best-dec2025.jpg 800w" sizes="(max-width:760px) 144px, 395px" alt="Students of the month, December 2025" width="1100" height="733" loading="lazy">
           <figcaption>Students of the month &middot; December 2025</figcaption>
         </figure>
         <figure>
-          <img src="img/ach/best-jan2025.jpg" alt="Students of the month, January 2025" width="1100" height="734" loading="lazy">
+          <img src="img/ach/best-jan2025.jpg" srcset="img/sm/ach/best-jan2025.jpg 580w, img/ach/best-jan2025.jpg 800w" sizes="(max-width:760px) 144px, 395px" alt="Students of the month, January 2025" width="1100" height="734" loading="lazy">
           <figcaption>Students of the month &middot; January 2025</figcaption>
         </figure>
         <figure>
-          <img src="img/ach/exam-toppers.jpg" alt="Examination class toppers" width="1100" height="734" loading="lazy">
+          <img src="img/ach/exam-toppers.jpg" srcset="img/sm/ach/exam-toppers.jpg 580w, img/ach/exam-toppers.jpg 800w" sizes="(max-width:760px) 144px, 395px" alt="Examination class toppers" width="1100" height="734" loading="lazy">
           <figcaption>Examination class toppers</figcaption>
         </figure>
       </div>
@@ -842,103 +854,103 @@
       </div>
       <div class="masonry clip" id="masonry">
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/2A1A1269.jpg" data-cap="The academy on stage" data-i="0">
-          <img src="img/g/2A1A1269_t.jpg" alt="The academy on stage" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A1269_t.jpg" srcset="img/sm/g/2A1A1269_t.jpg 330w, img/g/2A1A1269_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="The academy on stage" width="760" height="507" loading="lazy">
           <span>The academy on stage</span>
         </button>
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/2A1A1409.jpg" data-cap="Ensemble in formation" data-i="1">
-          <img src="img/g/2A1A1409_t.jpg" alt="Ensemble in formation" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A1409_t.jpg" srcset="img/sm/g/2A1A1409_t.jpg 330w, img/g/2A1A1409_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Ensemble in formation" width="760" height="507" loading="lazy">
           <span>Ensemble in formation</span>
         </button>
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/2A1A2200.jpg" data-cap="Annual day" data-i="2">
-          <img src="img/g/2A1A2200_t.jpg" alt="Annual day" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A2200_t.jpg" srcset="img/sm/g/2A1A2200_t.jpg 330w, img/g/2A1A2200_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Annual day" width="760" height="507" loading="lazy">
           <span>Annual day</span>
         </button>
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/2A1A2222.jpg" data-cap="Students in blue" data-i="3">
-          <img src="img/g/2A1A2222_t.jpg" alt="Students in blue" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A2222_t.jpg" srcset="img/sm/g/2A1A2222_t.jpg 330w, img/g/2A1A2222_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Students in blue" width="760" height="507" loading="lazy">
           <span>Students in blue</span>
         </button>
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/2A1A3841.jpg" data-cap="Group item" data-i="4">
-          <img src="img/g/2A1A3841_t.jpg" alt="Group item" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A3841_t.jpg" srcset="img/sm/g/2A1A3841_t.jpg 330w, img/g/2A1A3841_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Group item" width="760" height="507" loading="lazy">
           <span>Group item</span>
         </button>
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/2A1A4810.jpg" data-cap="Finale" data-i="5">
-          <img src="img/g/2A1A4810_t.jpg" alt="Finale" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A4810_t.jpg" srcset="img/sm/g/2A1A4810_t.jpg 330w, img/g/2A1A4810_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Finale" width="760" height="507" loading="lazy">
           <span>Finale</span>
         </button>
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/UR1_5706.jpg" data-cap="Every student, one stage" data-i="6">
-          <img src="img/g/UR1_5706_t.jpg" alt="Every student, one stage" width="760" height="507" loading="lazy">
+          <img src="img/g/UR1_5706_t.jpg" srcset="img/sm/g/UR1_5706_t.jpg 330w, img/g/UR1_5706_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Every student, one stage" width="760" height="507" loading="lazy">
           <span>Every student, one stage</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/100A2326.jpg" data-cap="Solo item" data-i="7">
-          <img src="img/g/100A2326_t.jpg" alt="Solo item" width="507" height="760" loading="lazy">
+          <img src="img/g/100A2326_t.jpg" srcset="img/sm/g/100A2326_t.jpg 330w, img/g/100A2326_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Solo item" width="507" height="760" loading="lazy">
           <span>Solo item</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/2A1A3652.jpg" data-cap="Before the Nataraja" data-i="8">
-          <img src="img/g/2A1A3652_t.jpg" alt="Before the Nataraja" width="507" height="760" loading="lazy">
+          <img src="img/g/2A1A3652_t.jpg" srcset="img/sm/g/2A1A3652_t.jpg 330w, img/g/2A1A3652_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Before the Nataraja" width="507" height="760" loading="lazy">
           <span>Before the Nataraja</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/2A1A3741.jpg" data-cap="Formation" data-i="9">
-          <img src="img/g/2A1A3741_t.jpg" alt="Formation" width="507" height="760" loading="lazy">
+          <img src="img/g/2A1A3741_t.jpg" srcset="img/sm/g/2A1A3741_t.jpg 330w, img/g/2A1A3741_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Formation" width="507" height="760" loading="lazy">
           <span>Formation</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/2A1A4560.jpg" data-cap="Many arms, one figure" data-i="10">
-          <img src="img/g/2A1A4560_t.jpg" alt="Many arms, one figure" width="507" height="760" loading="lazy">
+          <img src="img/g/2A1A4560_t.jpg" srcset="img/sm/g/2A1A4560_t.jpg 330w, img/g/2A1A4560_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Many arms, one figure" width="507" height="760" loading="lazy">
           <span>Many arms, one figure</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/2A1A3808.jpg" data-cap="Silhouette" data-i="11">
-          <img src="img/g/2A1A3808_t.jpg" alt="Silhouette" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A3808_t.jpg" srcset="img/sm/g/2A1A3808_t.jpg 330w, img/g/2A1A3808_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Silhouette" width="760" height="507" loading="lazy">
           <span>Silhouette</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/2A1A6189.jpg" data-cap="Abhinaya" data-i="12">
-          <img src="img/g/2A1A6189_t.jpg" alt="Abhinaya" width="507" height="760" loading="lazy">
+          <img src="img/g/2A1A6189_t.jpg" srcset="img/sm/g/2A1A6189_t.jpg 330w, img/g/2A1A6189_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Abhinaya" width="507" height="760" loading="lazy">
           <span>Abhinaya</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/2A1A6497.jpg" data-cap="In character" data-i="13">
-          <img src="img/g/2A1A6497_t.jpg" alt="In character" width="507" height="760" loading="lazy">
+          <img src="img/g/2A1A6497_t.jpg" srcset="img/sm/g/2A1A6497_t.jpg 330w, img/g/2A1A6497_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="In character" width="507" height="760" loading="lazy">
           <span>In character</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/UR1_1682.jpg" data-cap="Under the lights" data-i="14">
-          <img src="img/g/UR1_1682_t.jpg" alt="Under the lights" width="507" height="760" loading="lazy">
+          <img src="img/g/UR1_1682_t.jpg" srcset="img/sm/g/UR1_1682_t.jpg 330w, img/g/UR1_1682_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Under the lights" width="507" height="760" loading="lazy">
           <span>Under the lights</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/UR1_4177.jpg" data-cap="Mid-item" data-i="15">
-          <img src="img/g/UR1_4177_t.jpg" alt="Mid-item" width="507" height="760" loading="lazy">
+          <img src="img/g/UR1_4177_t.jpg" srcset="img/sm/g/UR1_4177_t.jpg 330w, img/g/UR1_4177_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Mid-item" width="507" height="760" loading="lazy">
           <span>Mid-item</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/_AVP1012.jpg" data-cap="Punyarchane 2026" data-i="16">
-          <img src="img/g/_AVP1012_t.jpg" alt="Punyarchane 2026" width="507" height="760" loading="lazy">
+          <img src="img/g/_AVP1012_t.jpg" srcset="img/sm/g/_AVP1012_t.jpg 330w, img/g/_AVP1012_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Punyarchane 2026" width="507" height="760" loading="lazy">
           <span>Punyarchane 2026</span>
         </button>
         <button class="tile" type="button" data-cat="stage" data-full="img/g/_AVP2177.jpg" data-cap="Punyarchane 2026" data-i="17">
-          <img src="img/g/_AVP2177_t.jpg" alt="Punyarchane 2026" width="507" height="760" loading="lazy">
+          <img src="img/g/_AVP2177_t.jpg" srcset="img/sm/g/_AVP2177_t.jpg 330w, img/g/_AVP2177_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Punyarchane 2026" width="507" height="760" loading="lazy">
           <span>Punyarchane 2026</span>
         </button>
         <button class="tile" type="button" data-cat="portrait" data-full="img/g/2A1A1518.jpg" data-cap="Detail" data-i="18">
-          <img src="img/g/2A1A1518_t.jpg" alt="Detail" width="507" height="760" loading="lazy">
+          <img src="img/g/2A1A1518_t.jpg" srcset="img/sm/g/2A1A1518_t.jpg 330w, img/g/2A1A1518_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Detail" width="507" height="760" loading="lazy">
           <span>Detail</span>
         </button>
         <button class="tile" type="button" data-cat="portrait" data-full="img/g/2A1A1674.jpg" data-cap="Before going on" data-i="19">
-          <img src="img/g/2A1A1674_t.jpg" alt="Before going on" width="507" height="760" loading="lazy">
+          <img src="img/g/2A1A1674_t.jpg" srcset="img/sm/g/2A1A1674_t.jpg 330w, img/g/2A1A1674_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Before going on" width="507" height="760" loading="lazy">
           <span>Before going on</span>
         </button>
         <button class="tile" type="button" data-cat="portrait" data-full="img/g/UR1_0863.jpg" data-cap="Jasmine and gold" data-i="20">
-          <img src="img/g/UR1_0863_t.jpg" alt="Jasmine and gold" width="507" height="760" loading="lazy">
+          <img src="img/g/UR1_0863_t.jpg" srcset="img/sm/g/UR1_0863_t.jpg 330w, img/g/UR1_0863_t.jpg 507w" sizes="(max-width:760px) 83px, 404px" alt="Jasmine and gold" width="507" height="760" loading="lazy">
           <span>Jasmine and gold</span>
         </button>
         <button class="tile" type="button" data-cat="backstage" data-full="img/g/2A1A1055.jpg" data-cap="Getting ready" data-i="21">
-          <img src="img/g/2A1A1055_t.jpg" alt="Getting ready" width="760" height="507" loading="lazy">
+          <img src="img/g/2A1A1055_t.jpg" srcset="img/sm/g/2A1A1055_t.jpg 330w, img/g/2A1A1055_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Getting ready" width="760" height="507" loading="lazy">
           <span>Getting ready</span>
         </button>
         <button class="tile" type="button" data-cat="backstage" data-full="img/g/UR1_2732.jpg" data-cap="The green room" data-i="22">
-          <img src="img/g/UR1_2732_t.jpg" alt="The green room" width="760" height="507" loading="lazy">
+          <img src="img/g/UR1_2732_t.jpg" srcset="img/sm/g/UR1_2732_t.jpg 330w, img/g/UR1_2732_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="The green room" width="760" height="507" loading="lazy">
           <span>The green room</span>
         </button>
         <button class="tile" type="button" data-cat="backstage" data-full="img/g/UR1_2816.jpg" data-cap="After the show" data-i="23">
-          <img src="img/g/UR1_2816_t.jpg" alt="After the show" width="760" height="507" loading="lazy">
+          <img src="img/g/UR1_2816_t.jpg" srcset="img/sm/g/UR1_2816_t.jpg 330w, img/g/UR1_2816_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="After the show" width="760" height="507" loading="lazy">
           <span>After the show</span>
         </button>
         <button class="tile" type="button" data-cat="backstage" data-full="img/g/UR1_0775.jpg" data-cap="Blessings before the stage" data-i="24">
-          <img src="img/g/UR1_0775_t.jpg" alt="Blessings before the stage" width="760" height="507" loading="lazy">
+          <img src="img/g/UR1_0775_t.jpg" srcset="img/sm/g/UR1_0775_t.jpg 330w, img/g/UR1_0775_t.jpg 760w" sizes="(max-width:760px) 83px, 404px" alt="Blessings before the stage" width="760" height="507" loading="lazy">
           <span>Blessings before the stage</span>
         </button>
       </div>
@@ -963,7 +975,7 @@
       <p class="lede">Bharatanatyam is taught at every branch. Kuchipudi is taught at Rajajinagar. A new Bharatanatyam class has just opened at RPC Layout, Vijayanagar, under Lakshya Suravi.</p>
       <div class="cards locs">
         <article class="loc">
-          <figure><img src="img/loc/rajajinagar.jpg" alt="A class in progress at the Rajajinagar studio" width="1400" height="632" loading="lazy"></figure>
+          <figure><img src="img/loc/rajajinagar.jpg" srcset="img/sm/loc/rajajinagar.jpg 590w, img/loc/rajajinagar.jpg 1120w" sizes="(max-width:760px) 146px, 555px" alt="A class in progress at the Rajajinagar studio" width="1400" height="632" loading="lazy"></figure>
           <h3>Rajajinagar</h3>
           <p class="styles">Bharatanatyam &amp; Kuchipudi</p>
           <details class="expand">
@@ -1023,7 +1035,7 @@
         </article>
 
         <article class="loc">
-          <figure><img src="img/loc/rtnagar.jpg" alt="A class in progress at the RT Nagar hall" width="1400" height="632" loading="lazy"></figure>
+          <figure><img src="img/loc/rtnagar.jpg" srcset="img/sm/loc/rtnagar.jpg 590w, img/loc/rtnagar.jpg 1120w" sizes="(max-width:760px) 146px, 555px" alt="A class in progress at the RT Nagar hall" width="1400" height="632" loading="lazy"></figure>
           <h3>RT Nagar</h3>
           <p class="styles">Bharatanatyam</p>
           <details class="expand">
@@ -1208,7 +1220,7 @@
           </div>
         </div>
         <figure class="figure">
-          <img src="img/ensemble.jpg" alt="Students of Jatin Academy of Dance on stage" width="1800" height="1201" loading="lazy">
+          <img src="img/ensemble.jpg" srcset="img/sm/ensemble.jpg 690w, img/ensemble.jpg 1050w" sizes="(max-width:760px) 171px, 522px" alt="Students of Jatin Academy of Dance on stage" width="1800" height="1201" loading="lazy">
           <figcaption>Students of the academy on stage</figcaption>
         </figure>
       </div>
