@@ -118,10 +118,11 @@
 
   /* ---------- PHONE: shorter page ---------- */
   @media (max-width:760px){
-    .card.teach{display:grid;grid-template-columns:104px 1fr;column-gap:16px;row-gap:7px;align-items:start;padding:20px 18px 22px}
-    .card.teach img{grid-column:1;grid-row:1 / span 2;width:104px;height:132px;aspect-ratio:auto;margin:0}
+    .card.teach{display:grid;grid-template-columns:140px 1fr;column-gap:15px;row-gap:7px;align-items:start;padding:18px 16px 22px}
+    .card.teach img{grid-column:1;grid-row:1 / span 2;width:140px;height:176px;aspect-ratio:auto;margin:0}
     .card.teach .role{grid-column:2;grid-row:1;align-self:end}
-    .card.teach h3{grid-column:2;grid-row:2;font-size:21px}
+    .card.teach h3{grid-column:2;grid-row:2;font-size:19px;line-height:1.22}
+    .card.teach .role{font-size:9px;letter-spacing:.2em}
     .card.teach p{grid-column:1 / -1;margin-top:6px}
     #rangapravesham .figure{display:none}
     .grid3{grid-template-columns:1fr 1fr;gap:12px}
@@ -129,7 +130,12 @@
     .grid3 figcaption b{font-size:13px}
     .quotes blockquote:nth-of-type(n+4){display:none}
     #programmes .two.top .figure{display:none}
-    .honours figcaption{font-size:8px;letter-spacing:.14em}
+    .honours{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+    .honours figure{flex:0 0 84%;scroll-snap-align:start}
+    .honours figcaption{font-size:9.5px;letter-spacing:.2em}
+    /* live blur is expensive while scrolling on a phone */
+    .nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,7,6,.97)}
+    #totop{backdrop-filter:none;background:rgba(11,7,6,.9)}
     .quotes.all blockquote{display:block}
   }
 
@@ -188,7 +194,7 @@
 
   /* STAGE */
   #hero{position:relative;height:155vh}
-  @media (max-width:760px){ #hero{height:140vh} }
+  @media (max-width:760px){ #hero{height:140vh;height:140lvh} }
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
   .bg{position:absolute;inset:0;background:var(--ink)}
   #bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
@@ -1504,7 +1510,14 @@
     cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
-  addEventListener("resize", resize); resize();
+  let lastW = 0, lastH = 0;
+  addEventListener("resize", function () {
+    /* phones fire resize when the address bar slides away; ignore those */
+    const w = innerWidth, hh = innerHeight;
+    if (w === lastW && Math.abs(hh - lastH) < 180) return;
+    lastW = w; lastH = hh; resize();
+  });
+  resize(); lastW = innerWidth; lastH = innerHeight;
 
   function layout(t, p) {
     const g = easeIO(clamp((t - 2700) / 1400));
@@ -1568,7 +1581,16 @@
     return { fx, fy };
   }
 
+  let heroOn = true, looping = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      heroOn = es[0].isIntersecting;
+      if (heroOn && !looping) { looping = true; requestAnimationFrame(frame); }
+    }, { rootMargin: "150px" }).observe(hero);
+  }
+
   function frame(now) {
+    if (!heroOn) { looping = false; return; }   /* nothing to draw once it is off screen */
     const t = (now - start) * speed + offset;
     const p = scrollP();
     const mob = W < 760;
