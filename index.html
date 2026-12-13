@@ -90,11 +90,61 @@
   .wall .noimg span{font-family:var(--display);font-size:clamp(26px,3vw,40px);color:rgba(200,161,90,.45)}
   .wall b{display:block;margin-top:11px;font-weight:400;font-size:14.5px;color:var(--ivory)}
   .wall time{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.24em;color:var(--gold)}
-  .honours{display:grid;grid-template-columns:1fr;gap:clamp(16px,2.2vw,28px);margin-top:36px}
-  @media (min-width:760px){ .honours{grid-template-columns:repeat(3,1fr)} }
+  .honours{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+  @media (min-width:760px){ .honours{gap:clamp(16px,2.2vw,28px)} }
   .honours figure{margin:0}
   .honours img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
   .honours figcaption{margin-top:11px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+
+  /* ---------- EXPANDERS & CLIPPED GALLERY ---------- */
+  details.expand{margin-top:32px}
+  details.expand>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;
+    font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+    border-bottom:1px solid rgba(200,161,90,.4);padding-bottom:7px;transition:color .25s}
+  details.expand>summary::-webkit-details-marker{display:none}
+  details.expand>summary::after{content:"+";font-size:13px;line-height:1}
+  details.expand[open]>summary::after{content:"\2212"}
+  details.expand>summary:hover{color:var(--gold-hi)}
+  details.expand>*:not(summary){margin-top:24px}
+  .loc details.expand{margin-top:18px}
+  .masonry.clip{max-height:60vh;overflow:hidden;
+    -webkit-mask-image:linear-gradient(#000 74%,rgba(0,0,0,.4) 94%,rgba(0,0,0,.1));
+            mask-image:linear-gradient(#000 74%,rgba(0,0,0,.4) 94%,rgba(0,0,0,.1))}
+  .more{margin-top:18px}
+  .more{display:inline-block;margin-top:26px;background:none;border:1px solid rgba(200,161,90,.45);
+    color:var(--gold);font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;
+    padding:14px 26px;cursor:pointer;transition:all .25s}
+  .more:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+  /* ---------- PHONE: shorter page ---------- */
+  @media (max-width:760px){
+    .card.teach{display:grid;grid-template-columns:104px 1fr;column-gap:16px;row-gap:7px;align-items:start;padding:20px 18px 22px}
+    .card.teach img{grid-column:1;grid-row:1 / span 2;width:104px;height:132px;aspect-ratio:auto;margin:0}
+    .card.teach .role{grid-column:2;grid-row:1;align-self:end}
+    .card.teach h3{grid-column:2;grid-row:2;font-size:21px}
+    .card.teach p{grid-column:1 / -1;margin-top:6px}
+    #rangapravesham .figure{display:none}
+    .grid3{grid-template-columns:1fr 1fr;gap:12px}
+    .grid3 figcaption{font-size:12.5px}
+    .grid3 figcaption b{font-size:13px}
+    .quotes blockquote:nth-of-type(n+4){display:none}
+    #programmes .two.top .figure{display:none}
+    .honours figcaption{font-size:8px;letter-spacing:.14em}
+    .quotes.all blockquote{display:block}
+  }
+
+  /* ---------- BACK TO TOP ---------- */
+  #totop{position:fixed;left:max(14px,2vw);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;
+    width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(200,161,90,.45);
+    background:rgba(11,7,6,.72);backdrop-filter:blur(8px);color:var(--gold);font-size:15px;line-height:1;
+    cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s}
+  #totop.on{opacity:1;pointer-events:auto;transform:none}
+  #totop:hover{background:var(--gold);color:var(--ink)}
+  @media (min-width:761px){
+    details.expand.phone-fold>summary{display:none}
+    details.expand.phone-fold{margin-top:0}
+    .loc details.expand.phone-fold>*:first-child{margin-top:0}
+  }
 </style>
 </head>
 <body>
@@ -137,7 +187,8 @@
   .sheet button{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));right:16px}
 
   /* STAGE */
-  #hero{position:relative;height:300vh}
+  #hero{position:relative;height:155vh}
+  @media (max-width:760px){ #hero{height:140vh} }
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
   .bg{position:absolute;inset:0;background:var(--ink)}
   #bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
@@ -237,7 +288,7 @@
   }
 
   /* ---------- PAGE SECTIONS ---------- */
-  .sec{padding:clamp(64px,11vh,120px) var(--gutter);position:relative}
+  .sec{padding:clamp(44px,6.5vh,76px) var(--gutter);position:relative}
   section[id],footer[id]{scroll-margin-top:96px}
   .sec-in{max-width:1240px;margin:0 auto}
   .sec.dark{background:var(--ink);border-top:1px solid rgba(200,161,90,.16)}
@@ -577,6 +628,8 @@
         <p class="lede">Natya Mayuri. Doordarshan Grade A artist in both Kuchipudi and Bharatanatyam. Forty years on stage, thirty years teaching.</p>
         <p>She began learning at the age of five and trained under Smt. Sunanda Devi and Smt. Dharani Kashyap in Kuchipudi, and under Dr. Suparna Venkatesh in Bharatanatyam, having first studied under Vidwan Paramesh of Kanakapura. She performed her Kuchipudi Rangapravesham at Ravindra Kalakshetra in August 1996 and her Bharatanatyam Rangapravesha at ADA Rangamandira in February 2006, and completed her Vidwath in 2004&ndash;05.</p>
         <p>Her Ardhanareeshwara in Kuchipudi is the work she is best known for, and her portrayal in Guru Smt. Dharani Kashyap&rsquo;s ballet <em>Mandodari Kalyanam</em> is among the roles that established her. She has danced in the productions of leading choreographers in India and abroad, and teaches both forms herself at the academy.</p>
+        <details class="expand">
+          <summary>Full profile, honours and stages</summary>
         <ul class="cred">
           <li><b>Gurus</b><span>Smt. Sunanda Devi and Smt. Dharani Kashyap (Kuchipudi) &middot; Dr. Suparna Venkatesh (Bharatanatyam) &middot; Vidwan Paramesh, Kanakapura</span></li>
           <li><b>Traditions</b><span>Pandanallur bani in Bharatanatyam &middot; Nataraja Ramakrishna and Vempati Chinna Satyam traditions in Kuchipudi</span></li>
@@ -601,6 +654,7 @@
           <li>Kannada Sahitya Sammelana</li><li>USA</li><li>Ukraine</li><li>Russia</li><li>South Korea</li>
           <li>Europe</li><li>Singapore</li><li>Dubai</li><li>Sri Lanka</li><li>Malaysia</li>
         </ul>
+        </details>
       </div>
     </div>
   </section>
@@ -652,8 +706,10 @@
           <figcaption><b>Senior</b>Varnams, full items and preparation for the stage</figcaption>
         </figure>
       </div>
-      <div class="two top" style="margin-top:clamp(40px,6vh,70px)">
+      <div class="two top" style="margin-top:clamp(28px,4vh,56px)">
         <div class="body">
+          <details class="expand phone-fold" open>
+          <summary>What else to know</summary>
           <ul class="cred">
             <li><b>Starting age</b><span>From four and a half years. Each level takes roughly two years, though it depends entirely on the student.</span></li>
             <li><b>Teens &amp; adults</b><span>Welcome, and taught within the regular batches rather than separately.</span></li>
@@ -662,6 +718,7 @@
             <li><b>Workshops</b><span>Intensive workshops with visiting masters, including a three-day Varnam workshop with Dr. Sathyanarayana Raju.</span></li>
             <li><b>Milestones</b><span>Gejje Pooje and, in time, Rangapravesham, guided from choreography through to the stage.</span></li>
           </ul>
+          </details>
         </div>
         <figure class="figure">
           <img src="img/bharata-stage.jpg" alt="A student performing Bharatanatyam on stage" width="1200" height="800" loading="lazy">
@@ -677,11 +734,14 @@
         <p class="eyebrow">The debut</p>
         <h2 class="h2">Rangapravesham</h2>
         <p class="lede">The solo debut a student gives after years of training &mdash; a full evening of dance, before an audience, on her own.</p>
+        <details class="expand phone-fold" open>
+        <summary>How it works</summary>
         <ol class="steps">
           <li><b>Six to eight years of training</b><span>Only once the technique, stamina and expression are genuinely ready.</span></li>
           <li><b>Six months of preparation</b><span>Dedicated rehearsal for the full repertoire, built around the student.</span></li>
           <li><b>The academy handles the rest</b><span>Choreography, orchestra, venue, costume, make-up, invitations and photography.</span></li>
         </ol>
+        </details>
         <p class="eyebrow" style="margin-top:40px">Sixteen completed so far, including</p>
         <ul class="alumni">
           <li>Dr. Naina Raj <time>2018</time></li>
@@ -690,18 +750,13 @@
           <li>Prerana A S &amp; Surabhi <time>2024</time></li>
           <li>Samanvitha R Nandan <time>2024</time></li>
           <li>Lakshya Suravi <time>2025</time></li>
-          <li>Vanitha Basavaraj <time>2025</time></li>
-          <li>Shravani C <time>2026</time></li>
+                    <li>Shravani C <time>2026</time></li>
         </ul>
       </div>
       <div>
         <figure class="figure">
-          <img src="img/rangapravesham-1.jpg" alt="A student during her Rangapravesham" width="1200" height="1800" loading="lazy">
+          <img src="img/rangapravesham-1.jpg" alt="A student during her Rangapravesham" width="1200" height="1800" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;object-position:50% 28%">
           <figcaption>Rangapravesham &middot; Nrithya Karthik, 2019</figcaption>
-        </figure>
-        <figure class="figure" style="margin-top:26px">
-          <img src="img/rangapravesham-guru.jpg" alt="Student with her guru after the Rangapravesham" width="1200" height="1800" loading="lazy">
-          <figcaption>With her guru, after the debut</figcaption>
         </figure>
       </div>
     </div>
@@ -735,10 +790,6 @@
         <figure>
           <img src="img/r/lakshya-2025.jpg" alt="Lakshya Suravi at her Rangapravesham" loading="lazy">
           <b>Lakshya Suravi</b><time>2025</time>
-        </figure>
-        <figure>
-          <div class="noimg" role="img" aria-label="Vanitha Basavaraj"><span>V</span></div>
-          <b>Vanitha Basavaraj</b><time>2025</time>
         </figure>
         <figure>
           <img src="img/r/shravani-2026.jpg" alt="Shravani C at her Rangapravesham" loading="lazy">
@@ -782,7 +833,7 @@
         <button type="button" data-filter="portrait" aria-pressed="false">Portraits</button>
         <button type="button" data-filter="backstage" aria-pressed="false">Behind the scenes</button>
       </div>
-      <div class="masonry" id="masonry">
+      <div class="masonry clip" id="masonry">
         <button class="tile" type="button" data-cat="ensemble" data-full="img/g/2A1A1269.jpg" data-cap="The academy on stage" data-i="0">
           <img src="img/g/2A1A1269_t.jpg" alt="The academy on stage" width="760" height="507" loading="lazy">
           <span>The academy on stage</span>
@@ -884,8 +935,11 @@
           <span>Blessings before the stage</span>
         </button>
       </div>
+      <button type="button" class="more" id="gal-more">Show all 25 photographs</button>
     </div>
   </section>
+
+  <button type="button" id="totop" aria-label="Back to top">&#8593;</button>
 
   <div class="lightbox" id="lightbox" hidden>
     <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">&#10005;</button>
@@ -905,79 +959,99 @@
           <figure><img src="img/loc/rajajinagar.jpg" alt="A class in progress at the Rajajinagar studio" width="1400" height="632" loading="lazy"></figure>
           <h3>Rajajinagar</h3>
           <p class="styles">Bharatanatyam &amp; Kuchipudi</p>
-          <address>18th Main Road, 5th Block, Rajajinagar &mdash; near Third Wave Coffee.<br>Taught by Guru Archana Punyesh.</address>
-          <table>
-            <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
-            <tbody>
-              <tr><td>Sub-junior &amp; junior</td><td>Tue, Thu &middot; 5:00&ndash;6:30 pm</td></tr>
-              <tr><td>Sub-junior &amp; junior</td><td>Tue, Thu &middot; 6:30&ndash;8:00 pm</td></tr>
-              <tr><td>Senior</td><td>Sat 4:00&ndash;6:00 pm, Sun 11:00&ndash;12:30</td></tr>
-              <tr><td>Kuchipudi</td><td>Sat 6:00&ndash;7:30 pm, Sun 12:30&ndash;2:00</td></tr>
-            </tbody>
-          </table>
-          <p class="note-line">Two-wheeler parking, limited car space.</p>
-          <a class="map" href="https://maps.app.goo.gl/MMMhJ2s34w1BVRqE6" target="_blank" rel="noopener">Open in maps</a>
+          <details class="expand">
+            <summary>Address &amp; timings</summary>
+            <address>18th Main Road, 5th Block, Rajajinagar &mdash; near Third Wave Coffee.<br>Taught by Guru Archana Punyesh.</address>
+            
+            <table>
+              <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
+              <tbody>
+                <tr><td>Sub-junior &amp; junior</td><td>Tue, Thu &middot; 5:00&ndash;6:30 pm</td></tr>
+                <tr><td>Sub-junior &amp; junior</td><td>Tue, Thu &middot; 6:30&ndash;8:00 pm</td></tr>
+                <tr><td>Senior</td><td>Sat 4:00&ndash;6:00 pm, Sun 11:00&ndash;12:30</td></tr>
+                <tr><td>Kuchipudi</td><td>Sat 6:00&ndash;7:30 pm, Sun 12:30&ndash;2:00</td></tr>
+              </tbody>
+            </table>
+            <p class="note-line">Two-wheeler parking, limited car space.</p>
+            <a class="map" href="https://maps.app.goo.gl/MMMhJ2s34w1BVRqE6" target="_blank" rel="noopener">Open in maps</a>
+          </details>
         </article>
 
-        <article class="loc">
-          <figure><img src="img/loc/rtnagar.jpg" alt="A class in progress at the RT Nagar hall" width="1400" height="632" loading="lazy"></figure>
-          <h3>RT Nagar</h3>
-          <p class="styles">Bharatanatyam</p>
-          <address>Aries Sports Arena, Ganesha Block, Sulthanpalya, Hebbal, Bengaluru 560032.<br>Taught by Guru Archana Punyesh.</address>
-          <table>
-            <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
-            <tbody>
-              <tr><td>All levels</td><td>Sat 2:00&ndash;3:00 pm, Sun 9:00&ndash;10:00 am</td></tr>
-            </tbody>
-          </table>
-          <p class="note-line">Parking available at the arena.</p>
-          <a class="map" href="https://maps.app.goo.gl/MwZTYHPLSMb1G4FF8" target="_blank" rel="noopener">Open in maps</a>
-        </article>
 
         <article class="loc">
           <h3>Vijayanagar &middot; MC Layout</h3>
           <p class="styles">Bharatanatyam</p>
-          <address>Inside Avocado Pre School, NHCS Layout, 8th Main, MC Layout, Vijayanagar, Bengaluru 560040.<br>Taught by Guru Archana Punyesh.</address>
-          <table>
-            <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
-            <tbody>
-              <tr><td>All levels</td><td>Wed, Fri &middot; evening</td></tr>
-            </tbody>
-          </table>
-          <p class="note-line">Two-wheeler parking. Evening timing being confirmed &mdash; ask on WhatsApp.</p>
-          <a class="map" href="https://maps.app.goo.gl/MQA8A2bnW8hXzG9s7" target="_blank" rel="noopener">Open in maps</a>
+          <details class="expand">
+            <summary>Address &amp; timings</summary>
+            <address>Inside Avocado Pre School, NHCS Layout, 8th Main, MC Layout, Vijayanagar, Bengaluru 560040.<br>Taught by Guru Archana Punyesh.</address>
+            
+            <table>
+              <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
+              <tbody>
+                <tr><td>All levels</td><td>Wed, Fri &middot; evening</td></tr>
+              </tbody>
+            </table>
+            <p class="note-line">Two-wheeler parking. Evening timing being confirmed &mdash; ask on WhatsApp.</p>
+            <a class="map" href="https://maps.app.goo.gl/MQA8A2bnW8hXzG9s7" target="_blank" rel="noopener">Open in maps</a>
+          </details>
         </article>
 
 
         <article class="loc">
           <h3>Vijayanagar &middot; RPC Layout</h3>
           <p class="styles">Bharatanatyam &middot; New class</p>
-          <address>Swagath, Remco Layout, Hampi Nagar, RPC Layout, Vijayanagar, Bengaluru 560104.<br>Taught by Lakshya Suravi.</address>
-          <table>
-            <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
-            <tbody>
-              <tr><td>All levels</td><td>Thu &middot; 6:00&ndash;7:30 pm</td></tr>
-              <tr><td>All levels</td><td>Sat &middot; 11:00 am&ndash;12:30 pm</td></tr>
-            </tbody>
-          </table>
-          <p class="note-line">A newly opened class &mdash; places are available now.</p>
+          <details class="expand">
+            <summary>Address &amp; timings</summary>
+            <address>Swagath, Remco Layout, Hampi Nagar, RPC Layout, Vijayanagar, Bengaluru 560104.<br>Taught by Lakshya Suravi.</address>
+            
+            <table>
+              <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
+              <tbody>
+                <tr><td>All levels</td><td>Thu &middot; 6:00&ndash;7:30 pm</td></tr>
+                <tr><td>All levels</td><td>Sat &middot; 11:00 am&ndash;12:30 pm</td></tr>
+              </tbody>
+            </table>
+            <p class="note-line">A newly opened class &mdash; places are available now.</p>
+          </details>
         </article>
 
         <article class="loc">
+          <figure><img src="img/loc/rtnagar.jpg" alt="A class in progress at the RT Nagar hall" width="1400" height="632" loading="lazy"></figure>
+          <h3>RT Nagar</h3>
+          <p class="styles">Bharatanatyam</p>
+          <details class="expand">
+            <summary>Address &amp; timings</summary>
+            <address>Aries Sports Arena, Ganesha Block, Sulthanpalya, Hebbal, Bengaluru 560032.<br>Taught by Guru Archana Punyesh.</address>
+            
+            <table>
+              <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
+              <tbody>
+                <tr><td>All levels</td><td>Sat 2:00&ndash;3:00 pm, Sun 9:00&ndash;10:00 am</td></tr>
+              </tbody>
+            </table>
+            <p class="note-line">Parking available at the arena.</p>
+            <a class="map" href="https://maps.app.goo.gl/MwZTYHPLSMb1G4FF8" target="_blank" rel="noopener">Open in maps</a>
+          </details>
+        </article>
+        <article class="loc">
           <h3>Bhartiya City</h3>
           <p class="styles">Bharatanatyam</p>
-          <address>Nikoo Homes 2, Bhartiya City, Thanisandra Road, Bengaluru 560064.<br>Taught by Dr. Naina Raj.</address>
-          <table>
-            <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
-            <tbody>
-              <tr><td>All levels</td><td>Mon, Wed &middot; 5:00&ndash;6:00 pm</td></tr>
-              <tr><td>All levels</td><td>Mon, Wed &middot; 6:00&ndash;7:00 pm</td></tr>
-              <tr><td>All levels</td><td>Tue, Thu &middot; 5:00&ndash;6:00 pm</td></tr>
-              <tr><td>All levels</td><td>Tue, Thu &middot; 6:00&ndash;7:00 pm</td></tr>
-              <tr><td>All levels</td><td>Tue, Thu &middot; 7:00&ndash;8:00 pm</td></tr>
-            </tbody>
-          </table>
-          <a class="map" href="https://maps.app.goo.gl/4MhXuafCj56RSjE8A" target="_blank" rel="noopener">Open in maps</a>
+          <details class="expand">
+            <summary>Address &amp; timings</summary>
+            <address>Nikoo Homes 2, Bhartiya City, Thanisandra Road, Bengaluru 560064.<br>Taught by Dr. Naina Raj.</address>
+            
+            <table>
+              <thead><tr><th>Batch</th><th>Days &amp; time</th></tr></thead>
+              <tbody>
+                <tr><td>All levels</td><td>Mon, Wed &middot; 5:00&ndash;6:00 pm</td></tr>
+                <tr><td>All levels</td><td>Mon, Wed &middot; 6:00&ndash;7:00 pm</td></tr>
+                <tr><td>All levels</td><td>Tue, Thu &middot; 5:00&ndash;6:00 pm</td></tr>
+                <tr><td>All levels</td><td>Tue, Thu &middot; 6:00&ndash;7:00 pm</td></tr>
+                <tr><td>All levels</td><td>Tue, Thu &middot; 7:00&ndash;8:00 pm</td></tr>
+              </tbody>
+            </table>
+            <a class="map" href="https://maps.app.goo.gl/4MhXuafCj56RSjE8A" target="_blank" rel="noopener">Open in maps</a>
+          </details>
         </article>
       </div>
     </div>
@@ -1152,15 +1226,6 @@
     </div>
   </footer>
 
-  <section class="note" id="next-steps" aria-label="About this draft">
-    <div class="note-in">
-      <div>
-        <h4>Working draft</h4>
-        <p>Still to add: the Guru Parampara timeline, location and award photographs, press coverage, and your mother's introduction film.</p>
-      </div>
-      <button type="button" id="replay">Replay intro</button>
-    </div>
-  </section>
 </main>
 
 <script>
@@ -1470,12 +1535,6 @@
   buildSteps();
 
   skipBtn.addEventListener("click", () => { offset = END + 100; });
-  document.getElementById("replay").addEventListener("click", () => {
-    try { sessionStorage.removeItem("jad_intro_seen"); } catch (e) {}
-    scrollTo({ top: 0, behavior: "auto" });
-    start = performance.now(); speed = 1; offset = 0; marked = false;
-    buildSteps(); skipBtn.style.opacity = "1"; skipBtn.style.pointerEvents = "auto";
-  });
 
   function scrollP() {
     const r = hero.getBoundingClientRect(), total = r.height - innerHeight;
@@ -1632,6 +1691,33 @@
     const slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""));
     if (v && innerWidth >= 1000 && !slow) { v.src = "video/hero-1080.mp4"; v.load(); v.play().catch(() => {}); }
   }
+
+  /* ---------- gallery opens short, branch timings fold on a phone ---------- */
+  (function () {
+    if (innerWidth < 761) {
+      document.querySelectorAll("details.phone-fold[open]").forEach(function (d) { d.removeAttribute("open"); });
+    }
+    var mas = document.getElementById("masonry"), btn = document.getElementById("gal-more");
+    if (mas && btn) btn.addEventListener("click", function () { mas.classList.remove("clip"); btn.remove(); });
+  })();
+
+  /* ---------- phone: the rest of the reviews on request ---------- */
+  (function () {
+    var q = document.querySelector(".quotes"), b = document.getElementById("q-more");
+    if (!q || !b) return;
+    if (innerWidth < 760 && q.querySelectorAll("blockquote").length > 3) {
+      b.hidden = false;
+      b.addEventListener("click", function () { q.classList.add("all"); b.remove(); });
+    }
+  })();
+
+  /* ---------- back to top ---------- */
+  (function () {
+    var t = document.getElementById("totop");
+    if (!t) return;
+    t.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
+    addEventListener("scroll", function () { t.classList.toggle("on", scrollY > innerHeight * 2); }, { passive: true });
+  })();
 </script>
 </body>
 </html>
