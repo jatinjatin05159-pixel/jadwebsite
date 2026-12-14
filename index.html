@@ -1180,6 +1180,11 @@
 
   document.querySelectorAll(".wa").forEach(a => {
     a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(a.dataset.msg || CONFIG.defaultMsg);
+    /* every WhatsApp enquiry is counted, so visits can be judged by enquiries and not by traffic */
+    a.addEventListener("click", () => {
+      try { if (typeof gtag === "function") gtag("event", "whatsapp_enquiry", { link_text: (a.textContent || "").trim().slice(0, 40) }); } catch (e) {}
+      try { if (typeof fbq === "function") fbq("track", "Contact"); } catch (e) {}
+    });
   });
 
   const sheet = document.getElementById("sheet"), openBtn = document.getElementById("menu-open");
